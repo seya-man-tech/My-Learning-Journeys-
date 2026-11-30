@@ -54,8 +54,8 @@ export const generateAnswer = async ({ question, context }) => {
 
   // Number each chunk so the model can treat them as distinct sources
   const contextBlock = contextChunks
-    .map((chunk, index) => `[${index + 1}] ${chunk}`)
-    .join('\n\n');
+    .map((chunk, index) => `[${index + 1}] ${chunk}`) // iterate by 1 the chunk file for example chuk 1, chunk 2 the chunk 3 ....
+    .join("\n\n"); //and start new line  the join is used to change array to string 
 
   const prompt = `You are a friendly Evangadi assistant.
 Your role is to help users find accurate information from the organization's knowledge base.
@@ -80,8 +80,9 @@ ${contextBlock}
 
 User question: ${question}
 
-Answer:`;
+Answer:`; // this full file
 
+  
   const result = await ai.models.generateContent({
     model: CHAT_MODEL,
     contents: prompt,
