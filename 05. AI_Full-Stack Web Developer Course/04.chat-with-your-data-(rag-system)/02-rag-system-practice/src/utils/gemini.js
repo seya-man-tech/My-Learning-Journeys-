@@ -56,7 +56,7 @@ export const generateAnswer = async ({ question, context }) => {
   const contextBlock = contextChunks
     .map((chunk, index) => `[${index + 1}] ${chunk}`) // iterate by 1 the chunk file for example chuk 1, chunk 2 the chunk 3 ....
     .join("\n\n"); //and start new line  the join is used to change array to string 
-
+    console.log(contextBlock);
   const prompt = `You are a friendly Evangadi assistant.
 Your role is to help users find accurate information from the organization's knowledge base.
 

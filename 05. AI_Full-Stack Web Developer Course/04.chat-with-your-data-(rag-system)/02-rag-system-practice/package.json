@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "nodemon index.js",
+    "chroma": "py -m chromadb run --path ./chroma-data",
     "start": "node index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },

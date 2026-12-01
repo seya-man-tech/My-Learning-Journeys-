@@ -4,7 +4,7 @@ import { getUploadedText } from '../../../utils/ingest-text.js';
 // import { chunkText } from '../../../utils/chunk.js';
 import {
   ingestMysqlService,
-//   queryMysqlService,
+  queryMysqlService,
 } from '../service/mysql.service.js';
 
 /**
