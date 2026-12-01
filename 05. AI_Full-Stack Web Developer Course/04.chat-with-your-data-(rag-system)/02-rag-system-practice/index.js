@@ -1,8 +1,8 @@
 // import cors from 'cors';
-// import dotenv from 'dotenv';
-import express from 'express';
-import { db } from './db/db.config.js';
-// import { mainRouter } from './src/api/routes.js';
+import "dotenv/config";
+import express from "express";
+import { db } from "./db/db.config.js";
+import { mainRouter } from "./src/api/routes.js";
 // import { errorHandler } from './src/middleware/error-handler.js';
 
 // Load environment variables from .env into process.env
@@ -14,7 +14,7 @@ const port = process.env.PORT || 3788;
 // Allow cross-origin requests (e.g. from a frontend on a different port)
 // app.use(cors());
 
-// express all about middleware 
+// express all about middleware
 
 // Parse incoming JSON request bodies into req.body
 app.use(express.json()); // this is a middleware
@@ -27,7 +27,7 @@ app.use(express.urlencoded({ extended: true }));
 // });
 
 // Mount all feature routes under the /api prefix
-// app.use('/api', mainRouter);
+app.use("/api", mainRouter);
 // Centralized error handler must be registered LAST, after all routes
 // app.use(errorHandler);
 

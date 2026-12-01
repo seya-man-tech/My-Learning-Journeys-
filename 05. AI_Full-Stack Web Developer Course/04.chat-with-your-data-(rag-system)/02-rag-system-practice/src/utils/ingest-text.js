@@ -6,11 +6,11 @@
 export const getUploadedText = req => {
   // Case 1: a .txt file was uploaded via multer (stored in memory as a buffer)
   if (req.file?.buffer) {
-    return req.file.buffer.toString('utf-8');
+    return req.file.buffer.toString("utf-8");
   }
 
   // Case 2: raw text was sent in a JSON body like { "text": "..." }
-  if (typeof req.body?.text === 'string' && req.body.text.trim()) {
+  if (typeof req.body?.text === "string" && req.body.text.trim()) {
     return req.body.text;
   }
 

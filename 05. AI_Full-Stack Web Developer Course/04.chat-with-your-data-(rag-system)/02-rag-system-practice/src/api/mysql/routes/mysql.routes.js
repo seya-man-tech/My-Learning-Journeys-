@@ -1,8 +1,8 @@
 import express from "express";
 import { handleTextUpload } from "../../../middleware/upload.js";
-import { queryAssistantValidation } from "../../shared/validation/rag.validation.js";
+// import { queryAssistantValidation } from "../../shared/validation/rag.validation.js";
 import {
-  getMysqlController,
+  // getMysqlController,
   postMysqlController,
 } from "../controller/mysql.controller.js";
 
@@ -15,9 +15,9 @@ const router = express.Router();
 router.post("/", handleTextUpload, postMysqlController);
 
 /**
- * @route GET /api/mysql
- * @desc Query the MySQL RAG assistant
+//  * @route GET /api/mysql
+//  * @desc Query the MySQL RAG assistant
  */
-router.get("/", queryAssistantValidation, getMysqlController);
+// router.get("/", queryAssistantValidation, getMysqlController);
 
 export default router;

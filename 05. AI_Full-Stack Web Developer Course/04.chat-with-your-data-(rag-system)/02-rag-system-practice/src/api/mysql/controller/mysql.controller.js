@@ -13,11 +13,15 @@ import { getUploadedText } from '../../../utils/ingest-text.js';
 export const postMysqlController = async (req, res, next) => {
   try {
     const text = getUploadedText(req);
-    const result = await ingestMysqlService(text);
+ 
+console.log(text)
+    // const result = await ingestMysqlService(text);
+
     res.status(StatusCodes.CREATED).json({
       success: true,
-      message: 'Documents chunked, embedded, and stored in MySQL.',
-      data: result,
+      message: "Documents chunked, embedded, and stored in MySQL.",
+      // data: result,
+     
     });
   } catch (error) {
     // Forward any error to the central error handler
@@ -25,21 +29,24 @@ export const postMysqlController = async (req, res, next) => {
   }
 };
 
+
+
+
 /**
  * GET /api/mysql?question=...
  * Query step: answer the user's question using the stored documents.
- */
-export const getMysqlController = async (req, res, next) => {
-  try {
-    const { question } = req.query;
-    const result = await queryMysqlService(question);
+//  */
+// export const getMysqlController = async (req, res, next) => {
+//   try {
+//     const { question } = req.query;
+//     const result = await queryMysqlService(question);
 
-    res.status(StatusCodes.OK).json({
-      success: true,
-      message: 'Query answered successfully.',
-      data: result,
-    });
-  } catch (error) {
-    next(error);
-  }
-};
+//     res.status(StatusCodes.OK).json({
+//       success: true,
+//       message: 'Query answered successfully.',
+//       data: result,
+//     });
+//   } catch (error) {
+//     next(error);
+//   }
+// };
