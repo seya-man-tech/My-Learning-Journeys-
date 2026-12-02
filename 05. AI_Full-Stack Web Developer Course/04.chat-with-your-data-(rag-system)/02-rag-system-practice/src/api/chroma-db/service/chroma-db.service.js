@@ -1,4 +1,4 @@
-import { ChromaClient } from 'chromadb';
+import { ChromaClient, ChromaNotFoundError } from 'chromadb';
 import { chunkText } from '../../../utils/chunk.js';
 import {
   generateAnswer,
@@ -12,39 +12,28 @@ const collectionName = process.env.CHROMA_COLLECTION || 'evangadi-handbook';
 // How many top matching chunks to feed to the model as context
 const TOP_K = 3;
 
-// Cache the client; ChromaClient() defaults to the local server on :8000
+// Cache the client so ingestion and queries use the same configured server.
 let chromaClient;
 
 const getChromaClient = () => {
   if (!chromaClient) {
-    chromaClient = new ChromaClient();
+    const chromaUrl = new URL(
+      process.env.CHROMA_HOST || 'http://localhost:8000',
+    );
+    if (!['http:', 'https:'].includes(chromaUrl.protocol)) {
+      throw new Error('CHROMA_HOST must use http or https.');
+    }
+
+    chromaClient = new ChromaClient({
+      host: chromaUrl.hostname,
+      port: Number(
+        chromaUrl.port || (chromaUrl.protocol === 'https:' ? 443 : 80),
+      ),
+      ssl: chromaUrl.protocol === 'https:',
+    });
   }
   return chromaClient;
 };
-
-// Get the existing collection, but first confirm the Chroma server is reachable.
-// const getCollection = async () => {
-//   const chroma = getChromaClient();
-
-//   try {
-//     // heartbeat() throws if the server isn't running
-//     await chroma.heartbeat();
-//   } catch {
-//     const error = new Error(
-//       'Chroma server is not running. Start it with: npx chroma run --path ./chroma-data',
-//     );
-//     error.statusCode = 503;
-//     throw error;
-//   }
-
-//   // embeddingFunction: null -> we supply our own embeddings (from Gemini),
-//   // so Chroma should not try to embed text itself.
-//   return chroma.getCollection({
-//     name: collectionName,
-//     embeddingFunction: null,
-//   });
-// };
-
 
 const getCollection = async () => {
   const chroma = getChromaClient();
@@ -59,10 +48,23 @@ const getCollection = async () => {
     throw error;
   }
 
-  return chroma.getCollection({
-    name: collectionName,
-    embeddingFunction: null,
-  });
+  try {
+    return await chroma.getCollection({
+      name: collectionName,
+      embeddingFunction: null,
+    });
+  } catch (cause) {
+    if (!(cause instanceof ChromaNotFoundError)) {
+      throw cause;
+    }
+
+    const error = new Error(
+      `Chroma collection "${collectionName}" does not exist. Upload a .txt file to /api/chroma-db before querying.`,
+      { cause },
+    );
+    error.statusCode = 404;
+    throw error;
+  }
 };
 
 
@@ -81,21 +83,13 @@ export const ingestChromaService = async text => {
 
   const chroma = getChromaClient();
 
-  // try {
-  //   await chroma.heartbeat();
-  // } catch {
-  //   const error = new Error(
-  //     'Chroma server is not running. Start it with: npx chroma run --path ./chroma-data',
-  //   );
-  //   error.statusCode = 503;
-  //   throw error;
-  // }
-
   // Start fresh each upload: drop the old collection if it exists
   try {
     await chroma.deleteCollection({ name: collectionName });
-  } catch {
-    // Collection may not exist on first run
+  } catch (error) {
+    if (!(error instanceof ChromaNotFoundError)) {
+      throw error;
+    }
   }
 
   // Use cosine distance for similarity (matches our embedding model's space)
