@@ -17,7 +17,6 @@ export const cosineSimilarity = (vecA, vecB) => {
     normA += vecA[i] * vecA[i];
     normB += vecB[i] * vecB[i];
   }
-
   // Divide the dot product by the product of the magnitudes
   return dotProduct / (Math.sqrt(normA) * Math.sqrt(normB));
 };
