@@ -76,13 +76,13 @@ const getCollection = async () => {
 export const ingestChromaService = async text => {
   const chunks = chunkText(text);
   if (chunks.length === 0) {
-    const error = new Error('No text chunks found in the uploaded file.');
+    const error = new Error("No text chunks found in the uploaded file.");
     error.statusCode = 400;
     throw error;
   }
 
   const chroma = getChromaClient();
-
+  // Start fresh each upload: drop the old collection if it exists
   // Start fresh each upload: drop the old collection if it exists
   try {
     await chroma.deleteCollection({ name: collectionName });
@@ -95,7 +95,7 @@ export const ingestChromaService = async text => {
   // Use cosine distance for similarity (matches our embedding model's space)
   const collection = await chroma.createCollection({
     name: collectionName,
-    metadata: { 'hnsw:space': 'cosine' },
+    metadata: { "hnsw:space": "cosine" },
     embeddingFunction: null,
   });
 
@@ -116,7 +116,7 @@ export const ingestChromaService = async text => {
 
   return {
     chunkCount: chunks.length,
-    store: 'chroma-db',
+    store: "chroma-db",
     collection: collectionName,
   };
 };
