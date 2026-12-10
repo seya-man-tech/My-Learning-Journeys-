@@ -38,13 +38,11 @@ function updateCounter() {
   remaining.innerHTML = tasks.length - done;
 }
 
-
 function showTasks() {
   taskList.innerHTML = "";
 
   let displayTasks = [];
 
-  
   if (currentFilter == "all") {
     displayTasks = tasks;
   } else if (currentFilter == "completed") {
@@ -92,7 +90,7 @@ function showTasks() {
 
     left.appendChild(text);
 
-  let buttons = document.createElement("div");
+    let buttons = document.createElement("div");
 
     buttons.className = "actions";
 
@@ -112,7 +110,6 @@ function showTasks() {
       }
     };
 
- 
     let deleteBtn = document.createElement("button");
 
     deleteBtn.innerHTML = "Delete";
