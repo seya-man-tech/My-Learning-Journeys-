@@ -1,0 +1,407 @@
+/* =====================================================
+   CAMPUS DESK - style.css (used by index.html + forms.html)
+   Main colors:
+     Dark teal  #0b2f36   Teal  #14707a   Yellow  #ffb627
+     Page bg    #f4f8f9   Text  #1b2b32   Grey    #64777e
+   ===================================================== */
+
+/* ---------- 1. GENERAL ---------- */
+* {
+     box-sizing: border-box; 
+}
+
+html {
+     scroll-behavior: smooth;
+     }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f4f8f9;
+    color: #1b2b32;
+    line-height: 1.6;
+}
+
+h1, h2, h3 { 
+    margin-top: 0; line-height: 1.2; 
+}
+img, video {
+     max-width: 100%; 
+     display: block;
+     }
+
+/* Keeps content centered */
+.container { 
+    width: 90%; 
+    max-width: 1100px;
+     margin: auto;
+     }
+
+/* ---------- 2. NAVBAR (white bar, sticks to top) ---------- */
+.navbar {
+    background-color: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 14px 0;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0b2f36;
+    text-decoration: none;
+}
+
+.logo span { 
+    color: #14707a; 
+}
+
+.nav-links { 
+    display: flex; 
+    align-items: center;
+     gap: 6px; flex-wrap: wrap; 
+    }
+
+.nav-links a {
+    color: #1b2b32;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.nav-links a:hover { background-color: #e3f1f2;
+     color: #14707a; 
+    }
+
+/* The "Register" link looks like a button */
+.nav-links a.nav-button {
+    background-color: #ffb627;
+    color: #0b2f36;
+}
+
+.nav-links a.nav-button:hover {
+     background-color: #0b2f36; 
+    color: white; 
+}
+
+/* ---------- 3. BUTTONS ---------- */
+.btn {
+    display: inline-block;
+    background-color: #ffb627;
+    color: #0b2f36;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn:hover { transform: translateY(-3px);
+     box-shadow: 0 8px 18px rgba(255, 182, 39, 0.45); }
+
+.btn-outline {
+    background-color: transparent;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+.btn-outline:hover { background-color: white; 
+    color: #0b2f36; 
+    box-shadow: none;
+ }
+
+.btn-dark { background-color: #14707a; 
+    color: white; 
+}
+.btn-dark:hover { background-color: #0b2f36; 
+    box-shadow: 0 8px 18px rgba(20, 112, 122, 0.4); 
+}
+
+/* ---------- 4. HERO (top welcome area) ---------- */
+.hero {
+    background: linear-gradient(135deg, #0b2f36, #14707a);
+    color: white;
+    padding: 70px 0 90px 0;
+}
+
+.hero-inner { display: flex; 
+    flex-wrap: wrap; 
+    align-items: center;
+     gap: 40px; }
+
+.hero-text { flex: 1; min-width: 290px; 
+}
+
+.hero-badge {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.hero-text h1 { font-size: 48px; 
+    font-weight: 800; 
+}
+.hero-text h1 span {
+     color: #ffb627; 
+    }
+.hero-text p { 
+    font-size: 18px; 
+    color: #cfe6e8;
+     max-width: 480px; 
+    }
+
+.hero-buttons { 
+    display: flex; 
+    flex-wrap: wrap; gap: 12px;
+     margin-top: 25px; 
+    }
+
+.hero-image { 
+    flex: 1; 
+    min-width: 290px;
+ }
+
+.hero-image img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 24px;
+    border: 6px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- 5. STATS (white cards that overlap the hero) ---------- */
+.stats { margin-top: -45px; }
+
+.stats-inner { display: flex; flex-wrap: wrap; gap: 20px; }
+
+.stat-card {
+    flex: 1;
+    min-width: 180px;
+    background-color: white;
+    padding: 22px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(11, 47, 54, 0.12);
+}
+
+.stat-number { font-size: 34px; font-weight: 800; color: #14707a; }
+.stat-label { color: #64777e; }
+
+/* ---------- 6. SECTIONS ---------- */
+.section { padding: 50px 0; }
+.section-title { font-size: 32px; color: #0b2f36; }
+.section-text { color: #64777e; margin-bottom: 30px; }
+
+/* Section with no space on top */
+.section-flush { padding-top: 0; }
+
+/* ---------- 7. COURSE CARDS ---------- */
+.course-grid { display: flex; flex-wrap: wrap; gap: 20px; }
+
+.course-card {
+    flex: 1;
+    min-width: 200px;
+    background-color: white;
+    padding: 26px;
+    border-radius: 18px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    transition: 0.3s;
+}
+
+.course-card:hover { transform: translateY(-8px); box-shadow: 0 16px 30px rgba(20, 112, 122, 0.2); }
+
+.course-icon {
+    width: 54px;
+    height: 54px;
+    background-color: #fff1cf;
+    border-radius: 14px;
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.course-card h3 { color: #0b2f36; font-size: 18px; }
+.course-card p { margin: 0; color: #64777e; }
+
+/* ---------- 8. STUDENT INFO ---------- */
+.panel {
+    background-color: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.info-card { display: flex; flex-wrap: wrap; gap: 16px; }
+
+.info-item {
+    flex: 1;
+    min-width: 200px;
+    background-color: #f4f8f9;
+    padding: 18px;
+    border-radius: 14px;
+    border-left: 5px solid #ffb627;
+}
+
+.info-label { color: #64777e; font-size: 14px; }
+.info-value { color: #0b2f36; font-size: 20px; font-weight: 700; }
+
+/* ---------- 9. MEDIA (gallery, audio, video) ---------- */
+.media-grid { display: flex; flex-wrap: wrap; gap: 20px; }
+
+.media-box {
+    flex: 1;
+    min-width: 260px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.media-box img, .media-box video, .media-box audio { width: 100%; border-radius: 12px; }
+
+/* ---------- 10. CONTACT BOX ---------- */
+.contact-box {
+    background: linear-gradient(135deg, #0b2f36, #14707a);
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+    border-radius: 24px;
+}
+
+.contact-box a { color: #ffb627; }
+.contact-box a.btn { color: #0b2f36; }
+
+/* ---------- 11. FORMS PAGE ---------- */
+.form-page { display: flex; flex-wrap: wrap; gap: 30px; padding: 40px 0; align-items: flex-start; }
+
+/* Left side: teal info panel */
+.form-side {
+    flex: 1;
+    min-width: 260px;
+    max-width: 340px;
+    background: linear-gradient(160deg, #0b2f36, #14707a);
+    color: white;
+    padding: 35px 28px;
+    border-radius: 24px;
+    position: sticky;
+    top: 90px;
+}
+
+.form-side h1 { font-size: 30px; }
+.form-side p { color: #cfe6e8; }
+.form-side ul { padding-left: 0; list-style: none; }
+.form-side li { padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+.form-side a { color: #ffb627; font-weight: 700; text-decoration: none; }
+
+/* Right side: all the forms */
+.form-main { flex: 3; min-width: 300px; }
+
+.form-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 24px;
+    margin-bottom: 25px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+}
+
+.form-card h2 { color: #0b2f36; font-size: 24px; }
+
+.form-small-row { display: flex; flex-wrap: wrap; gap: 25px; }
+.form-small-row .form-card { flex: 1; min-width: 260px; }
+
+.form-section-title {
+    color: #14707a;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 12px 0 16px 0;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #e3f1f2;
+}
+
+.field-row { display: flex; flex-wrap: wrap; gap: 16px; }
+.field-group { flex: 1; min-width: 200px; margin-bottom: 16px; }
+
+.field-group label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+
+.field-group input,
+.field-group select,
+.field-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 16px;
+    font-family: inherit;
+    background-color: #f4f8f9;
+    border: 2px solid #e1ebee;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.field-group input:hover,
+.field-group select:hover,
+.field-group textarea:hover { border-color: #b9d2d6; }
+
+/* Glow ring when you click inside a field */
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus {
+    outline: none;
+    background-color: white;
+    border-color: #14707a;
+    box-shadow: 0 0 0 4px rgba(20, 112, 122, 0.15);
+}
+
+.field-group textarea { height: 100px; resize: vertical; }
+
+/* Checkbox "pills" */
+.check-list { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #f4f8f9;
+    border: 2px solid #e1ebee;
+    padding: 8px 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.check-item:hover { border-color: #14707a; background-color: #e3f1f2; }
+.field-group .check-item input { width: auto; }
+
+.form-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+
+/* ---------- 12. FOOTER ---------- */
+.footer { background-color: #0b2f36; color: #a9c5c9; text-align: center; padding: 24px 0; }
+
+/* ---------- 13. MOBILE ---------- */
+@media (max-width: 700px) {
+    .hero { padding: 40px 0 70px 0; }
+    .hero-text h1 { font-size: 34px; }
+    .hero-image img { height: 220px; }
+    .form-side { max-width: 100%; position: static; }
+    .form-card, .panel { padding: 20px; }
+    .btn { width: 100%; text-align: center; }
+}
