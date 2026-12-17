@@ -1,93 +1,92 @@
-
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #2193b0, #6dd5ed);
-    min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #2193b0, #6dd5ed);
+  min-height: 100vh;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .weather-container {
-    background: white;
-    width: 350px;
-    padding: 30px;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  background: white;
+  width: 350px;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
 }
 
 h1 {
-    color: #333;
-    margin-bottom: 20px;
+  color: #333;
+  margin-bottom: 20px;
 }
 
 .search-box {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 25px;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 25px;
 }
 
 input {
-    width: 65%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    outline: none;
+  width: 65%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
 }
 
 button {
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    background: #2193b0;
-    color: white;
-    cursor: pointer;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #2193b0;
+  color: white;
+  cursor: pointer;
 }
 
 button:hover {
-    background: #176b82;
+  background: #176b82;
 }
 
 .weather-icon {
-    font-size: 60px;
-    margin: 15px;
+  font-size: 60px;
+  margin: 15px;
 }
 
 .weather-info h2 {
-    color: #333;
+  color: #333;
 }
 
 .weather-info h1 {
-    font-size: 40px;
-    color: #2193b0;
+  font-size: 40px;
+  color: #2193b0;
 }
 
 .weather-info p {
-    color: #666;
+  color: #666;
 }
 
 .details {
-    display: flex;
-    justify-content: space-around;
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px solid #ddd;
+  display: flex;
+  justify-content: space-around;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #ddd;
 }
 
 .details h3 {
-    color: #2193b0;
-    margin-bottom: 5px;
+  color: #2193b0;
+  margin-bottom: 5px;
 }
 
 #error {
-    color: red;
-    margin-top: 15px;
+  color: red;
+  margin-top: 15px;
 }
