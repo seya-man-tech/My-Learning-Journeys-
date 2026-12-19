@@ -1,6 +1,5 @@
 async function getWeather() {
   const city = document.getElementById("cityInput").value;
-
   const error = document.getElementById("error");
 
   if (city === "") {
@@ -21,7 +20,6 @@ async function getWeather() {
     if (!geoData.results) {
       throw new Error("City not found!");
     }
-
     const location = geoData.results[0];
 
     const latitude = location.latitude;
@@ -33,7 +31,6 @@ async function getWeather() {
     );
 
     const weatherData = await weatherResponse.json();
-
     const current = weatherData.current;
 
     // Step 3: Display information
