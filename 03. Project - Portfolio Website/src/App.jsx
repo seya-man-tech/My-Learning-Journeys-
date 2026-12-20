@@ -5,10 +5,8 @@ import About from "./sections/About";
 import Experience from "./sections/Experiance";
 import Works from "./sections/Works";
 import Contact from "./sections/Contact";
-
 function App() {
   const [activeSection, setActiveSection] = useState("home");
-
   return (
     <div className="min-h-screen bg-[#35364a] font-sans antialiased">
       <Sidebar
@@ -21,7 +19,7 @@ function App() {
         <About />
         <Experience />
         <Works />
-        <Contact/>
+        <Contact />
       </main>
     </div>
   );

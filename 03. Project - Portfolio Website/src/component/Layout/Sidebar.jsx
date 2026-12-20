@@ -24,7 +24,6 @@ const navItems = [
 function Sidebar({ activeSection, setActiveSection }) {
   return (
     <aside className="fixed left-0 top-0 z-50 flex h-screen w-16 flex-col items-center border-r border-slate-700/50 bg-[#2d2e40] py-6 md:w-20">
-
       {/* Logo */}
       <div className="mb-8 cursor-pointer">
         <span className="text-2xl font-bold text-white">
@@ -34,7 +33,6 @@ function Sidebar({ activeSection, setActiveSection }) {
 
       {/* Navigation */}
       <nav className="flex flex-1 flex-col justify-center gap-5">
-
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeSection === item.id;
@@ -54,13 +52,8 @@ function Sidebar({ activeSection, setActiveSection }) {
             </button>
           );
         })}
-
       </nav>
     </aside>
   );
 }
-
 export default Sidebar;
-
-
-
